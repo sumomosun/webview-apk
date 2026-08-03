@@ -160,7 +160,7 @@ data class AppConfig(
     val localDir: String   // assets subdirectory for local static pages
 )
 
-fun MainActivity.Config(): AppConfig {
+fun MainActivity.loadConfig(): AppConfig {
     return try {
         val json = JSONObject(assets.open("config.json").bufferedReader().readText())
         AppConfig(
