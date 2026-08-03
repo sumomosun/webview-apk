@@ -1,7 +1,14 @@
-plugins {
+﻿plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+import org.json.JSONObject
+
+// Derive app_name from config.json
+val configFile = file("src/main/assets/config.json")
+val config = JSONObject(if (configFile.exists()) configFile.readText() else "{}")
+val appName = config.optString("app_name", "My App")
 
 android {
     namespace = "com.example.webviewapp"
@@ -13,6 +20,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        resValue("string", "app_name", appName)
     }
 
     buildTypes {
