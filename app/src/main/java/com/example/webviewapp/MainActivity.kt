@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -55,17 +56,16 @@ class MainActivity : AppCompatActivity() {
             setSupportZoom(true)
             mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
             cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
-            // For geolocation if needed
             setGeolocationEnabled(true)
         }
 
-        webView.setWebViewClient(object : WebViewClient() {
+        webView.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
-                progressBar.isVisible = true
+                progressBar.visibility = View.VISIBLE
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                progressBar.isVisible = false
+                progressBar.visibility = View.GONE
             }
 
             override fun shouldOverrideUrlLoading(
@@ -73,35 +73,32 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest?
             ): Boolean {
                 val url = request?.url ?: return false
-                // Open external links in browser, keep internal in WebView
                 if (url.host != Uri.parse(HOME_URL).host) {
-                    val intent = Intent(Intent.ACTION_VIEW, url)
-                    startActivity(intent)
+                    startActivity(Intent(Intent.ACTION_VIEW, url))
                     return true
                 }
                 return false
             }
 
             override fun onReceivedError(
-                view: WebView?,
-                errorCode: Int,
-                description: String?,
-                failingUrl: String?
+                view: WebView,
+                request: WebResourceRequest,
+                error: WebResourceError
             ) {
-                Toast.makeText(this@MainActivity, "Loader: $description", Toast.LENGTH_SHORT)
-                    .show()
+                if (request.isForMainFrame) {
+                    Toast.makeText(this@MainActivity, "Loader: ${error.description}", Toast.LENGTH_SHORT).show()
+                }
             }
-        })
+        }
 
-        webView.setWebChromeClient(object : WebChromeClient() {
+        webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
             }
-        })
+        }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        // Back button navigates WebView history first
         if (keyCode == KeyEvent.KEYCODE_BACK && webView.canGoBack()) {
             webView.goBack()
             return true
