@@ -3,12 +3,16 @@
     id("org.jetbrains.kotlin.android")
 }
 
-import org.json.JSONObject
+import groovy.json.JsonSlurper
 
 // Derive app_name from config.json
 val configFile = file("src/main/assets/config.json")
-val config = JSONObject(if (configFile.exists()) configFile.readText() else "{}")
-val appName = config.optString("app_name", "My App")
+val config = if (configFile.exists()) {
+    JsonSlurper().parse(configFile) as? Map<*, *> ?: emptyMap<String, Any>()
+} else {
+    emptyMap<String, Any>()
+}
+val appName = (config["app_name"] as? String) ?: "My App"
 
 android {
     namespace = "com.example.webviewapp"
@@ -40,8 +44,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 
     buildFeatures {
