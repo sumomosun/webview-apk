@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Globe icon for WebView app -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30c-13.25,0 -24,10.75 -24,24s10.75,24 24,24s24,-10.75 24,-24S67.25,30 54,30zM54,34c2.65,0 5.23,2.02 7.23,5.34C63.18,42.54 64.43,46.94 64.8,51H43.2c0.37,-4.06 1.62,-8.46 3.57,-11.66C48.77,36.02 51.35,34 54,34zM39.73,51H29.64c1.13,-7.64 5.74,-14.15 12.24,-17.6C38.98,36.79 37.33,41.74 36.73,46c-0.09,0.66 -0.16,1.32 -0.21,2h3.21V51z"
+        android:strokeWidth="0" />
+</vector>
