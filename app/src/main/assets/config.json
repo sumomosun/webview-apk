@@ -1,6 +1,6 @@
 ﻿{
-  "mode": "url",
+  "mode": "local",
   "url": "http://115.190.161.83/#/",
-  "app_name": "My App",
+  "app_name": "我的app",
   "local_dir": "www"
 }
