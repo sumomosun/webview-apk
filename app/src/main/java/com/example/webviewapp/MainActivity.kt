@@ -1,4 +1,4 @@
-﻿package com.example.webviewapp
+package com.example.webviewapp
 
 import android.content.Intent
 import android.graphics.Bitmap
