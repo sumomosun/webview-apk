@@ -1,9 +1,9 @@
 {
   "mode": "url",
-  "url": "http://115.190.161.83/#/",
-  "app_name": "我的app",
+  "url": "https://linux.do/",
+  "app_name": "佬友站",
   "local_dir": "www",
-  "package_name": "com.example.webviewapp",
+  "package_name": "com.linux",
   "version_name": "1.0",
   "version_code": 1
 }
