@@ -3,7 +3,7 @@
   "url": "https://linux.do/",
   "app_name": "佬友站",
   "local_dir": "www",
-  "package_name": "com.linux",
+  "package_name": "com.example.webviewapp",
   "version_name": "1.0",
   "version_code": 1
 }
