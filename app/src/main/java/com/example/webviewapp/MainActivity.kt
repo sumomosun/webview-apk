@@ -1,5 +1,6 @@
 package com.example.webviewapp
 
+import com.example.webviewapp.R
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
