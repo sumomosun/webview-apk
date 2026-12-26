@@ -2,8 +2,7 @@
   "mode": "url",
   "url": "https://sumomosun.us.ci",
   "app_name": "聊天室",
-  "local_dir": "www",
-  "package_name": "com.sumo.chatroom",
+  "package_name": "com.example.webviewapp",
   "version_name": "1.0",
   "version_code": 1
 }
