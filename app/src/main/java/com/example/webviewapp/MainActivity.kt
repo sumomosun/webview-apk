@@ -1,4 +1,4 @@
-package com.example.webviewapp
+package com.sumomosun.chatroom
 
 import android.annotation.SuppressLint
 import android.os.Bundle
