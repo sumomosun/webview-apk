@@ -7,7 +7,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
-import com.example.webviewapp.R
+import com.sumomosun.chatroom.R
 
 class MainActivity : AppCompatActivity() {
 
