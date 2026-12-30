@@ -14,7 +14,7 @@ val config: Map<String, Any?> = if (configFile.exists()) {
 }
 
 val appName = (config["app_name"] as? String) ?: "My App"
-val packageName = (config["package_name"] as? String) ?: "com.example.webviewapp"
+val packageName = (config["package_name"] as? String) ?: "com.sumomosun.chatroom"
 val versionName = (config["version_name"] as? String) ?: "1.0"
 val versionCode = ((config["version_code"] as? Number)?.toInt()) ?: 1
 
