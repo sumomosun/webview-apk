@@ -20,6 +20,9 @@
         android:theme="@style/Theme.WebViewApp.Fullscreen"
         android:usesCleartextTraffic="true"
         android:networkSecurityConfig="@xml/network_security_config">
+        <meta-data
+            android:name="com.huawei.hms.client.appid"
+            android:value="appid=120532457" />
 
         <activity
             android:name=".MainActivity"
