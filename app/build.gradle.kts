@@ -4,8 +4,9 @@ import java.io.File
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("com.huawei.agconnect")
 }
+
+apply(plugin = "com.huawei.agconnect")
 
 val configFile = file("src/main/assets/config.json")
 val config: Map<String, Any?> = if (configFile.exists()) {
