@@ -2,6 +2,7 @@ import groovy.json.JsonSlurper
 import java.io.File
 
 plugins {
+    id("com.huawei.agconnect")
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
@@ -47,6 +48,8 @@ android {
 }
 
 dependencies {
+    implementation("com.huawei.hms:push:6.13.0.301")
+    implementation("com.huawei.hms:base:6.13.0.301")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
