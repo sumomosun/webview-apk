@@ -6,7 +6,6 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-apply(plugin = "com.huawei.agconnect")
 
 val configFile = file("src/main/assets/config.json")
 val config: Map<String, Any?> = if (configFile.exists()) {
