@@ -3,9 +3,7 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven {
-            url = uri("https://developer.huawei.com/repo/")
-        }
+        maven { url = uri("https://developer.huawei.com/repo/") }
     }
 }
 
@@ -14,9 +12,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://developer.huawei.com/repo/")
-        }
+        maven { url = uri("https://developer.huawei.com/repo/") }
     }
 }
 
