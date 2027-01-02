@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = WebChromeClient()
 
-        val url = intent.getStringExtra("url") ?: "https://sumomosun.us.ci"
+        val url = intent.getStringExtra("url") ?: "https://sumomosun.us.ci/room_id=1"
         webView.loadUrl(url)
 
         getHmsPushToken()
